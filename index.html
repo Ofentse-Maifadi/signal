@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="Signal Analytics — a responsive sales dashboard portfolio project.">
+  <title>Signal — Analytics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="Signal home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">signal<span class="brand-period">.</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <a class="nav-link active" href="#overview" aria-current="page"><span class="nav-icon">◫</span> Overview</a>
+        <a class="nav-link" href="#sales"><span class="nav-icon">↗</span> Sales</a>
+        <a class="nav-link" href="#customers"><span class="nav-icon">◎</span> Customers</a>
+        <a class="nav-link" href="#products"><span class="nav-icon">▧</span> Products</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="plan-card"><span class="plan-dot"></span><div><strong>All systems normal</strong><small>Last synced just now</small></div><span class="plan-arrow">↗</span></div>
+        <button class="profile-button" type="button" aria-label="Account menu">
+          <span class="avatar">JD</span><span class="profile-copy"><strong>Jordan Davis</strong><small>Admin account</small></span><span class="profile-more">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong>Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="live-indicator"><i></i> Live data</span>
+          <button class="icon-button" id="exportButton" type="button" aria-label="Export report" title="Export report">↧</button>
+          <button class="icon-button notification-button" id="notificationButton" type="button" aria-label="Notifications" title="Notifications">♧<span></span></button>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div><div class="eyebrow">MONDAY, OCTOBER 21, 2024</div><h1>Good morning, Jordan <span class="wave">✳</span></h1><p>Here’s what’s happening with your store today.</p></div>
+        <button class="date-button" id="dateButton" type="button"><span>▦</span> <span id="dateLabel">Last 30 days</span><span class="chevron">⌄</span></button>
+      </section>
+
+      <section class="metrics-grid" aria-label="Key performance indicators">
+        <article class="metric-card"><div class="metric-top"><span class="metric-label">Total revenue</span><span class="metric-icon">↗</span></div><div class="metric-value" id="revenueValue">$48,294<span>.00</span></div><div class="metric-foot"><span class="change positive">↗ 12.8%</span><span>vs. previous period</span><span class="sparkline spark-cyan">▁▂▁▃▂▄▃▅▆▄▇▆</span></div></article>
+        <article class="metric-card"><div class="metric-top"><span class="metric-label">Orders</span><span class="metric-icon">⌑</span></div><div class="metric-value" id="ordersValue">1,429</div><div class="metric-foot"><span class="change positive">↗ 8.2%</span><span>vs. previous period</span><span class="sparkline">▁▂▃▂▄▃▅▄▆▅▇▆</span></div></article>
+        <article class="metric-card"><div class="metric-top"><span class="metric-label">Avg. order value</span><span class="metric-icon">◈</span></div><div class="metric-value" id="aovValue">$33<span>.80</span></div><div class="metric-foot"><span class="change negative">↘ 2.4%</span><span>vs. previous period</span><span class="sparkline spark-muted">▆▇▅▆▄▅▃▄▂▃▂▁</span></div></article>
+        <article class="metric-card"><div class="metric-top"><span class="metric-label">Conversion rate</span><span class="metric-icon">◎</span></div><div class="metric-value" id="conversionValue">3.62<span>%</span></div><div class="metric-foot"><span class="change positive">↗ 0.6%</span><span>vs. previous period</span><span class="sparkline">▁▂▁▃▄▂▄▅▃▆▅▇</span></div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel revenue-panel" id="sales">
+          <div class="panel-heading"><div><div class="panel-kicker">PERFORMANCE</div><h2>Revenue over time</h2></div><div class="period-switch" role="group" aria-label="Select chart period"><button type="button" data-period="7d">7 days</button><button type="button" class="selected" data-period="30d" aria-pressed="true">30 days</button><button type="button" data-period="90d" aria-pressed="false">90 days</button></div></div>
+          <div class="chart-legend"><span><i class="legend-dot"></i> Revenue</span><span class="legend-muted">Compared to previous period</span></div>
+          <div class="chart-wrap"><div class="y-axis" aria-hidden="true"><span>$8k</span><span>$6k</span><span>$4k</span><span>$2k</span><span>$0</span></div><div class="chart-area"><canvas id="revenueChart" aria-label="Revenue trend chart" role="img"></canvas><div class="x-axis" id="chartLabels" aria-hidden="true"></div></div></div>
+        </article>
+        <article class="panel channel-panel" id="products">
+          <div class="panel-heading"><div><div class="panel-kicker">ACQUISITION</div><h2>Sales by channel</h2></div><button class="more-button" type="button" aria-label="More channel options">···</button></div>
+          <div class="donut-layout"><div class="donut" role="img" aria-label="Sales channels: Direct 42%, Social 28%, Search 19%, Referral 11%"><div class="donut-center"><strong>$48.3k</strong><span>Total sales</span></div></div><div class="channel-legend"><div><i class="channel-dot direct"></i><span>Direct</span><strong>42%</strong></div><div><i class="channel-dot social"></i><span>Social</span><strong>28%</strong></div><div><i class="channel-dot search"></i><span>Search</span><strong>19%</strong></div><div><i class="channel-dot referral"></i><span>Referral</span><strong>11%</strong></div></div></div>
+          <div class="channel-note"><span>↑</span> Social is up <strong>18.4%</strong> this month</div>
+        </article>
+      </section>
+
+      <section class="panel orders-panel" id="customers">
+        <div class="panel-heading orders-heading"><div><div class="panel-kicker">LATEST ACTIVITY</div><h2>Recent orders</h2></div><a class="view-all" href="#orders">View all orders <span>→</span></a></div>
+        <div class="table-scroll" id="orders"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>STATUS</th><th class="align-right">TOTAL</th></tr></thead><tbody>
+          <tr><td class="order-id">#SG-3921</td><td><span class="customer-cell"><i class="customer-avatar avatar-one">AM</i> Avery Morgan</span></td><td>Oct 21, 2024</td><td><span class="status paid">Paid</span></td><td class="align-right amount">$284.00</td></tr>
+          <tr><td class="order-id">#SG-3920</td><td><span class="customer-cell"><i class="customer-avatar avatar-two">LC</i> Luca Chen</span></td><td>Oct 21, 2024</td><td><span class="status pending">Pending</span></td><td class="align-right amount">$128.50</td></tr>
+          <tr><td class="order-id">#SG-3919</td><td><span class="customer-cell"><i class="customer-avatar avatar-three">SK</i> Sam Kim</span></td><td>Oct 20, 2024</td><td><span class="status paid">Paid</span></td><td class="align-right amount">$392.00</td></tr>
+          <tr><td class="order-id">#SG-3918</td><td><span class="customer-cell"><i class="customer-avatar avatar-four">RP</i> Riley Patel</span></td><td>Oct 20, 2024</td><td><span class="status refunded">Refunded</span></td><td class="align-right amount">$76.00</td></tr>
+        </tbody></table></div>
+      </section>
+      <footer class="footer-note"><span>© 2024 Signal Analytics</span><span>Made for clearer decisions <b>✳</b></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
